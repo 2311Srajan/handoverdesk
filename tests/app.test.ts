@@ -6,7 +6,7 @@ import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import * as schema from "@/db/schema";
 import type { Db } from "@/db/types";
 import * as auth from "@/lib/auth";
-import { startDemo } from "@/lib/demo";
+import { isRobot, startDemo } from "@/lib/demo";
 import * as input from "@/lib/input";
 import * as p from "@/lib/projects";
 
@@ -124,5 +124,11 @@ describe("demo", () => {
     expect(await auth.userFromToken(db, a.session.token)).toBeNull();
     await expect(p.getProject(db, ub.id, a.projectId)).rejects.toThrow("not found");
     expect(await auth.userFromToken(db, (await auth.createSession(db, dev)).token)).not.toBeNull(); // real accounts stay
+  });
+  it("does not make samples for link previews and prefetches", () => {
+    const h = (o: Record<string, string>) => isRobot(new Headers(o)), chrome = "Mozilla/5.0 (Macintosh) Chrome/150.0 Safari/537.36";
+    expect(h({ "user-agent": chrome })).toBe(false);
+    expect(h({ "user-agent": "LinkedInBot/1.0" })).toBe(true);
+    expect(h({ "user-agent": chrome, "sec-purpose": "prefetch" })).toBe(true);
   });
 });

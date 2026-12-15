@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { isDemoEmail } from "@/lib/demo";
 import { currentUser } from "@/lib/session";
 import { demoAction, loginAction, registerAction } from "./actions";
 import { ActionForm } from "./form";
 
 export async function AuthPage({ mode, next }: { mode: "login" | "register"; next?: string }) {
-  if (await currentUser()) redirect("/");
+  const user = await currentUser();
+  if (user && !isDemoEmail(user.email)) redirect("/");
   const reg = mode === "register", q = next ? `?next=${encodeURIComponent(next)}` : "";
   return (
     <div className="mx-auto max-w-md">

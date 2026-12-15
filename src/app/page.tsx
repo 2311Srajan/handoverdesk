@@ -1,12 +1,13 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { listProjects } from "@/lib/projects";
-import { requireUser } from "@/lib/session";
+import { currentUser } from "@/lib/session";
 import { createProjectAction } from "./actions";
 import { ActionForm } from "./form";
 
 export default async function Home() {
-  const user = await requireUser();
+  const user = (await currentUser()) ?? redirect("/demo");
   const items = await listProjects(db(), user.id);
   return (
     <div className="grid gap-12 md:grid-cols-[3fr_2fr]">
