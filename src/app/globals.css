@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@theme { --color-ink: #1d2433; --color-paper: #f6f5f1; --color-line: #d5d3ca; --color-brand: #6b2f5c; --color-go: #dcebdc; --color-hold: #ffe2b8; --font-sans: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+@layer base { body { @apply bg-paper text-ink; } :focus-visible { outline: 3px solid #d18a1c; outline-offset: 2px; } }
+@layer components {
+  .field { @apply mt-1 block w-full rounded-md border border-ink/50 bg-white px-3 py-2.5 text-base; }
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-ink/60 bg-white px-4 font-semibold hover:bg-ink/5 disabled:cursor-wait disabled:opacity-60; }
+  .btn-main { @apply border-brand bg-brand text-white hover:bg-brand/90; }
+}
