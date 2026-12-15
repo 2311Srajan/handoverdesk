@@ -2,6 +2,8 @@
 
 A developer hands a build back to a client only when every user journey is verified and every defect is fixed. The client joins with an invite link, follows progress and reports defects.
 
+**Live demo:** https://handoverdesk-9rx9.onrender.com (free hosting: the first visit can take about a minute to wake up)
+
 **Stack:** Next.js 16 (App Router, Server Actions), React 19, TypeScript, Tailwind CSS 4, PostgreSQL, Drizzle ORM, Zod 4, Vitest.
 
 ## Run it
