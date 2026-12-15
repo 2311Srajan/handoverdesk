@@ -44,9 +44,7 @@ npm run build
 
 ## Put it online
 
-1. Create a free PostgreSQL database, for example on Neon, and copy its connection string.
-2. Run `DATABASE_URL="..." npm run db:migrate` once.
-3. Import the GitHub repository in Vercel and add `DATABASE_URL` as an environment variable.
+`render.yaml` describes a free web service and a free PostgreSQL database on Render. In Render, choose **New > Blueprint** and pick this repository. The start command applies the database migrations first.
 
 ## Limits
 
