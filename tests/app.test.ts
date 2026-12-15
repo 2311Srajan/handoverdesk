@@ -1,10 +1,12 @@
 import { PGlite } from "@electric-sql/pglite";
+import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import * as schema from "@/db/schema";
 import type { Db } from "@/db/types";
 import * as auth from "@/lib/auth";
+import { startDemo } from "@/lib/demo";
 import * as input from "@/lib/input";
 import * as p from "@/lib/projects";
 
@@ -110,5 +112,17 @@ describe("handover", () => {
     await p.reopen(db, dev, id);
     await p.addDefect(db, dev, id, { title: "late", severity: "low" });
     expect((await p.getProject(db, dev, id)).blockers).toEqual(["Fix 1 open defect"]);
+  });
+});
+
+describe("demo", () => {
+  it("gives each visitor a separate sample and removes old ones", async () => {
+    const a = await startDemo(db), ua = (await auth.userFromToken(db, a.session.token))!;
+    expect((await p.getProject(db, ua.id, a.projectId)).blockers).toEqual(["Verify 1 user journey", "Fix 1 open defect"]);
+    await db.update(schema.users).set({ createdAt: new Date(0) }).where(eq(schema.users.id, ua.id));
+    const b = await startDemo(db), ub = (await auth.userFromToken(db, b.session.token))!;
+    expect(await auth.userFromToken(db, a.session.token)).toBeNull();
+    await expect(p.getProject(db, ub.id, a.projectId)).rejects.toThrow("not found");
+    expect(await auth.userFromToken(db, (await auth.createSession(db, dev)).token)).not.toBeNull(); // real accounts stay
   });
 });

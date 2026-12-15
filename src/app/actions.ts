@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import type { z } from "zod";
 import { db } from "@/db";
 import * as auth from "@/lib/auth";
+import { startDemo } from "@/lib/demo";
 import { AppError } from "@/lib/errors";
 import * as input from "@/lib/input";
 import * as projects from "@/lib/projects";
@@ -44,6 +45,12 @@ export async function loginAction(_: State, form: FormData): Promise<State> {
   const r = await attempt(async () => setSession(await auth.login(db(), read(input.loginInput, form))));
   if ("error" in r) return r;
   redirect(nextPath(form));
+}
+
+export async function demoAction(): Promise<State> {
+  const r = await attempt(async () => { const d = await startDemo(db()); await setSession(d.session); return d.projectId; });
+  if ("error" in r) return r;
+  redirect(`/projects/${r.ok}`);
 }
 
 export async function logoutAction() {
