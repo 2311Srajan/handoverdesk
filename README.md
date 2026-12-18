@@ -48,6 +48,12 @@ npm run build
 
 `render.yaml` describes a free web service and a free PostgreSQL database on Render. In Render, choose **New > Blueprint** and pick this repository. The start command applies the database migrations first.
 
+## My role
+I used Claude Code to build faster. I decided what to build and tested it.
+
+- **Mine:** the decision to build a small full-stack app with login on Next.js, Drizzle and Zod, and hosting it on my Render account.
+- **Built with Claude Code:** the application code and its tests.
+
 ## Limits
 
 - Email addresses are not verified, and there is no password reset.
