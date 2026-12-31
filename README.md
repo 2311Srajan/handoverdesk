@@ -1,5 +1,7 @@
 # HandoverDesk
 
+**Author:** Srajan Mishra ([GitHub](https://github.com/2311Srajan) · [LinkedIn](https://linkedin.com/in/srajanmishra23))
+
 A developer hands a build back to a client only when every user journey is verified and every defect is fixed. The client joins with an invite link, follows progress and reports defects.
 
 **Live demo:** https://handoverdesk-9rx9.onrender.com (free hosting: the first visit can take about a minute to wake up). It opens a sample project straight away, with no login.
